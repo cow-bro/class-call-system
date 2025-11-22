@@ -1,0 +1,32 @@
+# Python虚拟环境
+env_name/
+venv/
+env/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 日志文件
+*.log
+logs/
+
+# Excel数据文件（保留模板，排除用户导入的Excel）
+assets/templates/*.xlsx
+!assets/templates/学生名单模板.xlsx
+*.xlsx
+*.xls
+
+# 编辑器配置
+.idea/
+.vscode/
+*.sublime-*
+.DS_Store
+
+# 数据库文件（若有本地SQLite）
+config/database.db
+
+# 系统临时文件
+*.tmp
+*.bak
