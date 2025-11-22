@@ -1,32 +1,50 @@
-# Python虚拟环境
-env_name/
-venv/
-env/
-*.egg-info/
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# 包文件
+*.egg
+*.egg-info
+dist/
+build/
+pip-wheel-metadata/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 数据库文件（SQLite）
+*.db
+*.sqlite3
+*.sqlite
 
 # 日志文件
 *.log
 logs/
 
-# Excel数据文件（保留模板，排除用户导入的Excel）
-assets/templates/*.xlsx
-!assets/templates/学生名单模板.xlsx
-*.xlsx
-*.xls
-
-# 编辑器配置
-.idea/
-.vscode/
-*.sublime-*
-.DS_Store
-
-# 数据库文件（若有本地SQLite）
-config/database.db
-
-# 系统临时文件
+# 临时文件
 *.tmp
-*.bak
+*.temp
+~$*
+
+# 配置文件（如果包含敏感信息）
+# config/settings.json
+
+# Excel 导出文件（可选）
+export/temp_*
