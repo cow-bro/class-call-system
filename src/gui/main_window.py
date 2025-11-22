@@ -104,6 +104,8 @@ class MainWindow:
             messagebox.showwarning("警告", msg)
         # 动画由AnimationEngine自动处理，无需额外更新标签
         self.current_student = student  # 保存当前点名学生
+        # 记录本次点名模式，供记录积分时使用（避免从标签文本解析）
+        self.current_call_mode = "random"
 
     def _order_call(self):
         """顺序点名"""
@@ -117,6 +119,8 @@ class MainWindow:
             font=FONT_SUBTITLE
         )
         self.current_student = student  # 保存当前点名学生
+        # 记录本次点名模式
+        self.current_call_mode = "order"
 
     def _record_call(self, is_arrived, answer_level):
         """记录点名结果（积分）"""
@@ -124,7 +128,11 @@ class MainWindow:
             messagebox.showwarning("警告", "请先进行点名")
             return
         student_id = self.current_student[0]
-        call_mode = "random" if "随机" in self.result_label.cget("text") else "order"
+        # 优先使用显式记录的点名模式（`current_call_mode`），避免依赖标签文本内容
+        call_mode = getattr(self, "current_call_mode", None)
+        if call_mode not in ("random", "order"):
+            # 回退到原有文本解析逻辑（兼容旧文本）
+            call_mode = "random" if "随机" in self.result_label.cget("text") else "order"
         success = data_manager.record_call(student_id, call_mode, is_arrived, answer_level)
         if success:
             messagebox.showinfo("成功", "积分记录成功")
